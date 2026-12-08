@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Form Validator – check email, password and input fields</title>
+<meta name="description" content="Type into the form and see exactly which rules your email, password and other inputs pass or fail, instantly and offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1514" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Validator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+<header class="bar">
+  <span class="brand"><img src="icon.svg" alt="" width="28" height="28">Form Validator</span>
+  <span class="bar-actions">
+    <button class="ghost" id="install" hidden type="button">Install app</button>
+    <button class="ghost" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </span>
+</header>
+<main id="main">
+  <section class="intro">
+    <h1>Every rule, checked as you type.</h1>
+    <p>Fill in the form. Each field shows which rules it passes and what to fix. Nothing you type leaves this device.</p>
+    <ul class="rules" id="rules" aria-label="Password rules">
+      <li data-rule="len">At least 8 characters</li>
+      <li data-rule="low">A lowercase letter</li>
+      <li data-rule="up">An uppercase letter</li>
+      <li data-rule="num">A number</li>
+      <li data-rule="sym">A symbol such as ! ? # %</li>
+      <li data-rule="common">Not a common password</li>
+    </ul>
+  </section>
+  <form id="form" novalidate>
+    <div class="field"><label for="name">Full name</label>
+      <input id="name" name="name" autocomplete="name" aria-describedby="name-msg" required>
+      <p class="msg" id="name-msg" aria-live="polite"></p></div>
+    <div class="field"><label for="email">Email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-msg" required>
+      <p class="msg" id="email-msg" aria-live="polite"></p></div>
+    <div class="field"><label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-msg" required>
+      <p class="msg" id="username-msg" aria-live="polite">3 to 20 letters, numbers, dots or underscores.</p></div>
+    <div class="field"><label for="password">Password</label>
+      <div class="pw"><input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-msg" required>
+      <button class="ghost" type="button" id="toggle" aria-pressed="false" aria-controls="password">Show</button></div>
+      <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+      <p class="msg" id="password-msg" aria-live="polite"></p></div>
+    <div class="field"><label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-msg" required>
+      <p class="msg" id="confirm-msg" aria-live="polite"></p></div>
+    <button class="primary" type="submit">Check all fields</button>
+    <p class="result" id="result" role="status"></p>
+  </form>
+</main>
+<div class="toast" id="toast" role="status" hidden>A new version is ready. <button type="button" id="refresh">Refresh</button></div>
+<footer><p>Works offline once loaded. iPhone: tap Share, then Add to Home Screen.</p></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
