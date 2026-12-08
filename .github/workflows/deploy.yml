@@ -24,7 +24,7 @@ jobs:
             test -f "site/$f" || { echo "::error::Missing site/$f"; exit 1; }
           done
           python3 -c "import json;json.load(open('site/manifest.webmanifest'))"
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
